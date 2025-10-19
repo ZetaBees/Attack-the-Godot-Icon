@@ -1,0 +1,138 @@
+[gd_scene load_steps=10 format=3 uid="uid://buvv7rq3fatpf"]
+
+[ext_resource type="Script" uid="uid://b5i6bbbia1rut" path="res://scene/script/hud.gd" id="1_s3k51"]
+[ext_resource type="FontFile" uid="uid://dpp31o8a8fub" path="res://sprites/Pixel Emulator.otf" id="2_pvgpj"]
+[ext_resource type="StyleBox" uid="uid://cwt6wjq586xph" path="res://scene/button.tres" id="3_lky30"]
+[ext_resource type="StyleBox" uid="uid://csvxkreeqalvi" path="res://scene/buttonpressed.tres" id="4_qy82l"]
+[ext_resource type="StyleBox" uid="uid://brrhrxfc56kht" path="res://scene/buttonhover.tres" id="5_sjh6b"]
+[ext_resource type="Texture2D" uid="uid://dq5i43v4yvfsp" path="res://sprites/iconRed.png" id="6_lky30"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o8u2p"]
+bg_color = Color(0.30024174, 0.032612585, 0.10736262, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pvgpj"]
+bg_color = Color(0.8, 0.12156863, 0.12156863, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nhyt6"]
+bg_color = Color(0.05882353, 0.05882353, 0.05882353, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_s3k51")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.42
+anchor_right = 0.5
+anchor_bottom = 0.42
+offset_left = -128.0
+offset_top = -16.16
+offset_right = 128.0
+offset_bottom = 15.84
+theme_override_fonts/font = ExtResource("2_pvgpj")
+theme_override_styles/background = SubResource("StyleBoxFlat_o8u2p")
+theme_override_styles/fill = SubResource("StyleBoxFlat_pvgpj")
+step = 0.05
+value = 100.0
+rounded = true
+
+[node name="AtkButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.993
+anchor_top = 0.716
+anchor_right = 0.993
+anchor_bottom = 0.719
+offset_left = -127.93591
+offset_top = -135.96802
+offset_right = 0.064086914
+offset_bottom = -9.912018
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_pressed_color = Color(0.05882353, 0.05882353, 0.05882353, 1)
+theme_override_colors/font_hover_color = Color(0.05882353, 0.05882353, 0.05882353, 1)
+theme_override_fonts/font = ExtResource("2_pvgpj")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = ExtResource("3_lky30")
+theme_override_styles/pressed = ExtResource("4_qy82l")
+theme_override_styles/hover = ExtResource("5_sjh6b")
+text = "ATTACK"
+
+[node name="EnemyBar" type="TextureProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -300.0
+offset_bottom = 40.0
+grow_horizontal = 0
+fill_mode = 1
+
+[node name="TextEdit" type="TextEdit" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.719
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 0.0879822
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_pvgpj")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_nhyt6")
+text = " Get ready to fight!"
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(576, 152)
+scale = Vector2(0.24609369, 0.24609369)
+texture = ExtResource("6_lky30")
+
+[node name="VictoryText" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -128.0
+offset_right = 192.0
+offset_bottom = 67.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_pvgpj")
+theme_override_font_sizes/font_size = 48
+text = "VICTORY!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartButton" type="Button" parent="."]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 64.0
+theme_override_styles/normal = ExtResource("3_lky30")
+theme_override_styles/pressed = ExtResource("4_qy82l")
+theme_override_styles/hover = ExtResource("5_sjh6b")
+text = "RESTART"
+
+[connection signal="pressed" from="AtkButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="RestartButton" to="." method="_on_restart_button_pressed"]
